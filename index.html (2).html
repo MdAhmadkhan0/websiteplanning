@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports | Planning & Cost Control</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<style>
+body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f0f4f8, #dbeafe); }
+
+/* Card hover animation */
+.report-card {
+  transition: transform .35s ease, box-shadow .35s ease, background .35s ease, color .35s ease;
+  cursor: pointer;
+}
+.report-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 60px rgba(0,0,0,.15);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+}
+
+/* Fade scale */
+@keyframes scaleFade {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-scaleFade {
+  animation: scaleFade 0.45s ease-out;
+}
+
+/* Glow */
+.glow-blue { box-shadow: 0 0 30px rgba(37,99,235,.45); }
+.glow-green { box-shadow: 0 0 30px rgba(34,197,94,.45); }
+</style>
+</head>
+
+<body class="text-gray-800">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+    <span class="text-2xl font-bold text-blue-700">Planning & Cost Control</span>
+    <a href="1stpageindex.html"
+       class="flex items-center gap-2 text-blue-700 font-bold hover:text-blue-900 transition">
+       ← Back to Home
+    </a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="pt-36 pb-20 text-center bg-gradient-to-br from-blue-700 to-blue-500 text-white">
+  <h1 class="text-5xl font-bold mb-5" data-aos="fade-up">
+    Department Reports Portal
+  </h1>
+  <p class="text-xl max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+    Centralized access to Planning, Performance, and Issue Tracking dashboards.
+    Designed to support data-driven decision making and executive reporting.
+  </p>
+</section>
+
+<!-- Report Selection -->
+<section class="max-w-6xl mx-auto px-6 py-24">
+  <div class="grid md:grid-cols-2 gap-10">
+
+    <!-- Internal vs Target -->
+    <div class="bg-white rounded-2xl p-8 report-card" data-aos="fade-up" onclick="openReport('internal')">
+      <div class="text-5xl mb-4">📊</div>
+      <h3 class="text-2xl font-bold mb-3">Internal vs Target 2025</h3>
+      <p class="text-gray-600 mb-6 leading-relaxed">
+        Compares planned targets with actual earned values on a monthly basis.
+      </p>
+      <div class="bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-600 transition glow-blue inline-block">
+        Open Dashboard
+      </div>
+    </div>
+
+    <!-- Issue Tracking -->
+    <div class="bg-white rounded-2xl p-8 report-card" data-aos="fade-up" data-aos-delay="150" onclick="openReport('issue')">
+      <div class="text-5xl mb-4">⚠️</div>
+      <h3 class="text-2xl font-bold mb-3">Issue Tracking Dashboard</h3>
+      <p class="text-gray-600 mb-6 leading-relaxed">
+        Provides a consolidated view of project issues, risks, and mitigation status.
+      </p>
+      <div class="bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-600 transition glow-green inline-block">
+        Open Dashboard
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Embedded Report Viewer -->
+<section id="viewer" class="hidden px-6 pb-24">
+  <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden animate-scaleFade">
+    <div class="px-6 py-4 bg-gray-100 text-gray-700 font-semibold">
+      Interactive Power BI Report
+    </div>
+    <iframe id="reportFrame" class="w-full h-[80vh]" frameborder="0" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- About Company Section -->
+<section class="bg-blue-50 py-20 px-6">
+  <div class="max-w-6xl mx-auto text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-6 text-blue-700">About Alrawaf Contracting Company</h2>
+    <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-4">
+      Alrawaf Contracting Company is a leading construction firm in Buraydah, Saudi Arabia,
+      delivering high-quality projects across residential, commercial, and industrial sectors.
+    </p>
+    <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+      Our expertise spans project management, infrastructure development, and sustainable construction practices.
+      We emphasize efficiency, safety, and innovation, ensuring every project meets deadlines and exceeds client expectations.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-blue-200 py-8 text-center text-gray-700">
+  © 2025 Planning & Cost Control Department • Data-driven reporting excellence
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ once: true });
+
+// Open Power BI report inside the page
+function openReport(type){
+  const viewer = document.getElementById('viewer');
+  const frame = document.getElementById('reportFrame');
+  
+  if(type === 'internal'){
+    frame.src = 'https://app.powerbi.com/view?r=eyJrIjoiNjhkOGJlODQtOWU5Zi00NTUzLTg4ODgtYWU3MGNkNzcyNGE2IiwidCI6ImRmOWNkMjc4LWNjNTEtNGIyZC05YzI1LWY0YWVkZTZkYWQyNCIsImMiOjl9';
+  } else {
+    frame.src = 'https://app.powerbi.com/reportEmbed?reportId=67fff2cf-1fde-4b87-b13f-b864f6cf1002&autoAuth=true&ctid=df9cd278-cc51-4b2d-9c25-f4aede6dad24';
+  }
+
+  viewer.classList.remove('hidden');
+  viewer.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

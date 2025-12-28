@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning & Cost Control Department</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<style>
+body { font-family: "Segoe UI", sans-serif; overflow-x:hidden; }
+
+/* Slider Styling */
+.slider-container {
+  position: relative;
+  max-width: 800px;
+  margin: 2rem auto;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.slide {
+  display: none;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  color: #fff;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+.slide.active { display: block; }
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* Functions Cards */
+.func-card {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: white;
+  text-align:center;
+  font-weight:600;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.5s;
+  background: #3b82f6;
+}
+.func-card:hover {
+  transform: scale(1.05);
+  background: #2563eb;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Hero & Sections */
+.bg-blue-section {
+  background: linear-gradient(to right, #1e3a8a, #2563eb);
+  color: white;
+}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 scroll-smooth">
+
+<!-- NAV -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-bold text-blue-700">Planning & Cost Control</a>
+    <div class="space-x-6">
+      <a href="#functions" class="hover:text-blue-600">Functions</a>
+      <a href="#about" class="hover:text-blue-600">About</a>
+      <a href="2ndpagereportindex.html" class="hover:text-blue-600">Reports</a>
+      <a href="#contact" class="hover:text-blue-600">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden bg-blue-900">
+  <canvas id="blobCanvas" class="absolute inset-0"></canvas>
+  <div class="relative z-10 text-center px-6" data-aos="fade-up">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4 text-white">
+      Planning & Cost Control Department
+    </h1>
+    <p class="text-xl md:text-2xl mb-6 text-white/90">
+      Efficient Planning, Cost Control & Performance Visibility
+    </p>
+    <a href="#functions" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold">
+      Explore Functions
+    </a>
+  </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section id="functions" class="py-20 bg-gray-50">
+  <h2 class="text-4xl font-bold text-center mb-12">Our Key Functions</h2>
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8 px-6">
+    <div class="func-card"><h3 class="text-xl mb-2">Project Planning</h3>Create schedules & align resources.</div>
+    <div class="func-card"><h3 class="text-xl mb-2">Cost Control</h3>Monitor budgets and financial discipline.</div>
+    <div class="func-card"><h3 class="text-xl mb-2">Scheduling</h3>Coordinate tasks & resources efficiently.</div>
+    <div class="func-card"><h3 class="text-xl mb-2">Reporting</h3>Generate dashboards & management reports.</div>
+  </div>
+</section>
+
+<!-- ABOUT + SLIDER -->
+<section id="about" class="py-20 bg-blue-section relative">
+  <div class="max-w-6xl mx-auto px-6 text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-6">About the Department</h2>
+    <p class="text-lg max-w-3xl mx-auto mb-14 text-white/90">
+      The Planning & Cost Control Department ensures disciplined execution of projects
+      through structured planning, financial governance, progress tracking, and
+      transparent reporting.
+    </p>
+
+    <!-- SLIDER -->
+    <div class="slider-container">
+      <div class="slide active" style="background:#1e3a8a;">
+        <h3 class="text-3xl font-semibold mb-4">Strategic Planning</h3>
+        <p class="text-lg max-w-2xl mx-auto">
+          Developing integrated schedules aligned with contractual milestones, resources, and project objectives.
+        </p>
+      </div>
+      <div class="slide" style="background:#2563eb;">
+        <h3 class="text-3xl font-semibold mb-4">Cost Governance</h3>
+        <p class="text-lg max-w-2xl mx-auto">
+          Monitoring budgets, forecasting costs, managing variations, and ensuring financial discipline.
+        </p>
+      </div>
+      <div class="slide" style="background:#3b82f6;">
+        <h3 class="text-3xl font-semibold mb-4">Progress Measurement</h3>
+        <p class="text-lg max-w-2xl mx-auto">
+          Tracking physical and financial progress using KPIs, earned value methods, and performance dashboards.
+        </p>
+      </div>
+      <div class="slide" style="background:#60a5fa;">
+        <h3 class="text-3xl font-semibold mb-4">Management Reporting</h3>
+        <p class="text-lg max-w-2xl mx-auto">
+          Delivering clear, data-driven insights through executive dashboards and variance analysis.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 bg-blue-section text-center">
+  <h2 class="text-4xl font-bold mb-4">Contact</h2>
+  <p class="mb-4">Alrwawaf Contracting Company, Buraidah, Al-Qassim, Saudi Arabia</p>
+  <p class="max-w-3xl mx-auto text-white/90">
+    Alrwawaf Contracting Company is a leading construction firm specializing in quality project delivery,
+    infrastructure development, and innovative engineering solutions.
+  </p>
+</section>
+
+<footer class="bg-blue-section py-6 text-center text-white">
+  © 2025 Planning & Cost Control Department
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init();</script>
+
+<!-- BLOBS -->
+<script>
+const canvas = document.getElementById("blobCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth; canvas.height = innerHeight;
+class Blob {constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.r=60+Math.random()*60;this.vx=(Math.random()-0.5)*1.2;this.vy=(Math.random()-0.5)*1.2;}
+draw(){let g=ctx.createRadialGradient(this.x,this.y,10,this.x,this.y,this.r);g.addColorStop(0,"rgba(59,130,246,0.8)");g.addColorStop(1,"rgba(59,130,246,0.2)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();}
+update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width)this.vx*=-1;if(this.y<0||this.y>canvas.height)this.vy*=-1;}}
+const blobs=[...Array(7)].map(()=>new Blob());
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);blobs.forEach(b=>{b.update();b.draw();});requestAnimationFrame(animate);}
+animate();
+</script>
+
+<!-- SLIDER SCRIPT -->
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+function showSlide(index){
+  slides.forEach(s=>s.classList.remove("active"));
+  slides[index].classList.add("active");
+}
+function nextSlide(){
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+setInterval(nextSlide, 3000); // 3 seconds per slide
+</script>
+
+</body>
+</html>
